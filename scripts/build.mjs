@@ -32,14 +32,9 @@ await Promise.all([
   })
 ]);
 
-const tscBin = resolve(
-  root,
-  "node_modules",
-  ".bin",
-  process.platform === "win32" ? "tsc.cmd" : "tsc"
-);
+const tscScript = resolve(root, "node_modules", "typescript", "bin", "tsc");
 
-execFileSync(tscBin, ["--emitDeclarationOnly", "--outDir", "dist"], {
+execFileSync(process.execPath, [tscScript, "--emitDeclarationOnly", "--outDir", "dist"], {
   cwd: root,
   stdio: "inherit"
 });
