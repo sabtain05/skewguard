@@ -1,0 +1,66 @@
+{
+  "name": "skewguard",
+  "version": "1.0.0",
+  "description": "Zero-dependency, framework-agnostic client-side version-skew firewall for Webpack, Turbopack, Vite, Safari MIME errors, and Next.js Server Actions.",
+  "keywords": [
+    "version-skew",
+    "skew-protection",
+    "chunkloaderror",
+    "vite",
+    "webpack",
+    "turbopack",
+    "nextjs",
+    "server-actions",
+    "safari",
+    "spa",
+    "reload",
+    "zero-dependency",
+    "typescript"
+  ],
+  "homepage": "https://github.com/sabtain05/skewguard#readme",
+  "bugs": {
+    "url": "https://github.com/sabtain05/skewguard/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sabtain05/skewguard.git"
+  },
+  "license": "MIT",
+  "author": "Sabtain Ali <sabtainalipk144@gmail.com>",
+  "sideEffects": false,
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/skewguard.test.mjs",
+    "prepublishOnly": "npm run typecheck && npm run build && npm test"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.2"
+  }
+}
